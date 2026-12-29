@@ -33,11 +33,11 @@ StepTrainerLanding_node1798477637227 = glueContext.create_dynamic_frame.from_cat
 CustomersTrusted_node1798477634350 = glueContext.create_dynamic_frame.from_catalog(database="stedi", table_name="customer_trusted", transformation_ctx="CustomersTrusted_node1798477634350")
 
 # Script generated for node SQL Query
-SqlQuery949 = '''
-SELECT * FROM step_trainer_landing stl
-INNER JOIN customer_trusted cc ON stl.serialnumber = cc.serialnumber;
-'''
-SQLQuery_node1798477745825 = sparkSqlQuery(glueContext, query = SqlQuery949, mapping = {"step_trainer_landing":StepTrainerLanding_node1798477637227, "customer_trusted":CustomersTrusted_node1798477634350}, transformation_ctx = "SQLQuery_node1798477745825")
+SqlQuery0 = '''
+            SELECT * FROM step_trainer_landing stl
+                              INNER JOIN customer_trusted cc ON stl.serialnumber = cc.serialnumber; \
+            '''
+SQLQuery_node1798477745825 = sparkSqlQuery(glueContext, query = SqlQuery0, mapping = {"step_trainer_landing":StepTrainerLanding_node1798477637227, "customer_trusted":CustomersTrusted_node1798477634350}, transformation_ctx = "SQLQuery_node1798477745825")
 
 # Script generated for node Amazon S3
 EvaluateDataQuality().process_rows(frame=SQLQuery_node1798477745825, ruleset=DEFAULT_DATA_QUALITY_RULESET, publishing_options={"dataQualityEvaluationContext": "EvaluateDataQuality_node1798477622013", "enableDataQualityResultsPublishing": True}, additional_options={"dataQualityResultsPublishing.strategy": "BEST_EFFORT", "observations.scope": "ALL"})
